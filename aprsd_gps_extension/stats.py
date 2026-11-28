@@ -2,6 +2,8 @@ import logging
 
 from oslo_config import cfg
 
+from aprsd_gps_extension.conf import main  # noqa: F401
+
 CONF = cfg.CONF
 LOG = logging.getLogger("APRSD")
 
@@ -42,6 +44,9 @@ class GPSStats:
         "version": None,
     }
     _instance = None
+
+    def is_enabled(self):
+        return CONF.aprsd_gps_extension.enabled
 
     def __new__(cls):
         if cls._instance is None:
