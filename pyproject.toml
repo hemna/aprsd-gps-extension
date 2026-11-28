@@ -107,7 +107,13 @@ dependencies = [
 # Optional dependencies the project provides. These are commonly
 # referred to as "extras". For a more extensive definition see:
 # https://packaging.python.org/en/latest/specifications/dependency-specifiers/#extras
-# [project.optional-dependencies]
+[project.optional-dependencies]
+# aprsd 5.1.0 is not on PyPI yet, so this cannot pin the version whose
+# StatsProducer protocol has teeth for the test.
+test = [
+    "aprsd",
+    "pytest",
+]
 
 # List URLs that are relevant to your project
 #

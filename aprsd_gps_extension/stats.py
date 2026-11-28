@@ -1,8 +1,5 @@
 import logging
 
-from oslo_config import cfg
-
-CONF = cfg.CONF
 LOG = logging.getLogger("APRSD")
 
 
@@ -42,6 +39,10 @@ class GPSStats:
         "version": None,
     }
     _instance = None
+
+    def is_enabled(self):
+        # Registered only when the extension is enabled, so this is always True.
+        return True
 
     def __new__(cls):
         if cls._instance is None:
